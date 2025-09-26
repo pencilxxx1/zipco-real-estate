@@ -1,0 +1,22 @@
+{
+  "version": "0.1",
+  "connections": [
+    {
+      "details": {
+        "protocol": "postgresql",
+        "address": {
+          "server": "localhost",
+          "port": 5432,
+          "database": "zipco_real_estate_db"
+        },
+        "authentication": {
+          "usernamepassword": {
+            "username": "postgres"
+          }
+        },
+        "query": "SELECT * FROM property_data.properties_for_sale LIMIT 1000"
+      },
+      "mode": "Import"
+    }
+  ]
+}

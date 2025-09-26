@@ -1,0 +1,223 @@
+<mxfile host="app.diagrams.net" modified="2024-01-15T10:00:00.000Z" agent="5.0" etag="example" version="22.1.16">
+  <diagram name="ETL Pipeline Architecture" id="c7558073-3199-34d8-9f00-42111426c3f3">
+    <mxGraphModel dx="2031" dy="1114" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="826" pageHeight="1169" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Header -->
+        <mxCell id="header" value="Zipco Real Estate ETL Pipeline Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="726" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Sources Layer -->
+        <mxCell id="sources_layer" value="DATA SOURCES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="720" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- RentCast API -->
+        <mxCell id="rentcast_api" value="RentCast API&#xa;(Property Data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Austin, Miami, Seattle -->
+        <mxCell id="austin" value="Austin, TX" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="220" y="140" width="80" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="miami" value="Miami, FL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="220" y="175" width="80" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="seattle" value="Seattle, WA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="140" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ETL Processing Layer -->
+        <mxCell id="etl_layer" value="ETL PROCESSING LAYER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="250" width="720" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Extraction -->
+        <mxCell id="extraction" value="EXTRACTION&#xa;&#xa;• API Authentication&#xa;• Rate Limiting&#xa;• Error Handling&#xa;• Retry Logic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="80" y="310" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Transformation -->
+        <mxCell id="transformation" value="TRANSFORMATION&#xa;&#xa;• Data Cleaning&#xa;• Validation&#xa;• Standardization&#xa;• Quality Checks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="280" y="310" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Loading -->
+        <mxCell id="loading" value="LOADING&#xa;&#xa;• Batch Processing&#xa;• Upsert Operations&#xa;• Conflict Resolution&#xa;• Performance Optimization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="310" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Configuration & Monitoring -->
+        <mxCell id="config_monitoring" value="CONFIGURATION &amp; MONITORING&#xa;&#xa;• Settings Management&#xa;• Logging&#xa;• Error Tracking&#xa;• Performance Metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="680" y="310" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Database Layer -->
+        <mxCell id="database_layer" value="DATABASE LAYER (PostgreSQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="460" width="720" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Property Data Schema -->
+        <mxCell id="property_schema" value="property_data Schema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="520" width="280" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Sales Table -->
+        <mxCell id="sales_table" value="properties_for_sale&#xa;&#xa;• listing_id (PK)&#xa;• address, city, state&#xa;• price, bedrooms, bathrooms&#xa;• square_feet, lot_size&#xa;• coordinates, description" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="560" width="130" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Rentals Table -->
+        <mxCell id="rentals_table" value="properties_for_rent&#xa;&#xa;• listing_id (PK)&#xa;• address, city, state&#xa;• rent_price, bedrooms&#xa;• bathrooms, square_feet&#xa;• lease_term, amenities" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="230" y="560" width="130" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Market Analytics Table -->
+        <mxCell id="analytics_table" value="market_analytics&#xa;&#xa;• city, state, date (PK)&#xa;• avg_sale_price&#xa;• median_sale_price&#xa;• avg_rent_price&#xa;• total_listings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="560" width="130" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- ETL Metadata Schema -->
+        <mxCell id="metadata_schema" value="etl_metadata Schema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="520" width="220" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ETL Runs Table -->
+        <mxCell id="etl_runs_table" value="etl_runs&#xa;&#xa;• run_id (PK)&#xa;• pipeline_name&#xa;• start_time, end_time&#xa;• status, records_count&#xa;• error_message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="540" y="560" width="110" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Quality Table -->
+        <mxCell id="quality_table" value="data_quality_checks&#xa;&#xa;• run_id (FK)&#xa;• table_name&#xa;• check_type&#xa;• check_result&#xa;• error_count" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="660" y="560" width="110" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Automation & Scheduling Layer -->
+        <mxCell id="automation_layer" value="AUTOMATION &amp; SCHEDULING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="720" width="340" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Scheduler -->
+        <mxCell id="scheduler" value="Python Scheduler&#xa;&#xa;• Daily ETL runs (6:00 AM)&#xa;• Weekly quality reports&#xa;• Error notifications&#xa;• Manual triggers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="80" y="780" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Monitoring -->
+        <mxCell id="monitoring" value="Monitoring &amp; Alerts&#xa;&#xa;• Pipeline status tracking&#xa;• Performance metrics&#xa;• Data quality monitoring&#xa;• Log aggregation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="250" y="780" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Visualization & Reporting Layer -->
+        <mxCell id="visualization_layer" value="VISUALIZATION &amp; REPORTING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="720" width="340" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Power BI -->
+        <mxCell id="powerbi" value="Power BI Dashboard&#xa;&#xa;• Market analytics&#xa;• Property listings&#xa;• Price trends&#xa;• Geographic distribution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="460" y="780" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Export -->
+        <mxCell id="data_export" value="Data Export Utilities&#xa;&#xa;• CSV/Excel export&#xa;• API endpoints&#xa;• Scheduled reports&#xa;• Custom queries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="630" y="780" width="150" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Flow Arrows -->
+        <mxCell id="arrow1" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="rentcast_api" target="extraction">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="140" y="210" as="sourcePoint"/>
+            <mxPoint x="155" y="300" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow2" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="extraction" target="transformation">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="230" y="360" as="sourcePoint"/>
+            <mxPoint x="280" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow3" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="transformation" target="loading">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="430" y="360" as="sourcePoint"/>
+            <mxPoint x="480" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow4" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="loading" target="sales_table">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="555" y="410" as="sourcePoint"/>
+            <mxPoint x="145" y="560" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="555" y="450"/>
+              <mxPoint x="145" y="450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow5" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="rentals_table">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="295" y="450" as="sourcePoint"/>
+            <mxPoint x="295" y="560" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow6" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="analytics_table">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="445" y="450" as="sourcePoint"/>
+            <mxPoint x="445" y="560" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow7" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="analytics_table" target="powerbi">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="445" y="680" as="sourcePoint"/>
+            <mxPoint x="535" y="780" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="445" y="720"/>
+              <mxPoint x="535" y="720"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Technology Stack -->
+        <mxCell id="tech_stack" value="TECHNOLOGY STACK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="920" width="720" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="python" value="Python 3.11+" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="970" width="100" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="postgresql" value="PostgreSQL 15+" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="970" width="100" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="requests" value="Requests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="320" y="970" width="70" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pandas" value="Pandas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="410" y="970" width="70" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sqlalchemy" value="SQLAlchemy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="970" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="powerbi_tech" value="Power BI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="600" y="970" width="70" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="git" value="Git/GitHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="690" y="970" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
